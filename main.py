@@ -1,6 +1,6 @@
 import requests
 from urllib.parse import urlparse
-
+from database import create_table, get_all_repositories, save_repositories
 
 
 def fetch_user_repositories(url, max_pages):
@@ -68,8 +68,20 @@ def parse_github_url(url):
     return segments[0]
 
 
-    
-repositories = fetch_user_repositories("https://github.com/Nithin-Akin",3)
-for repo in repositories:
-    print(repo["name"])
-print("Total repositories:", len(repositories))
+if __name__ == "__main__":
+    create_table()
+
+    repositories = fetch_user_repositories(
+        "https://github.com/Nithin-Akin", 3
+    )
+
+    save_repositories(repositories)
+
+    stored_repositories = get_all_repositories()
+
+    for repo in stored_repositories:
+        print(repo)
+
+    print("Total stored repositories:", len(stored_repositories))
+
+
